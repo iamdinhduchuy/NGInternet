@@ -8,7 +8,10 @@ Database architecture for **NGInternet**, enforcing strict financial integrity (
 
 - **Currency (VND):** Always use `bigint` (exact integer VNĐ, e.g., `50000`). Never use `float`, `real`, or `double precision`.
 - **Timestamps:** Always use `timestamptz` (stored in UTC; rendered in local cafe timezone such as `+07:00` in UI).
-- **Primary Keys:** Use `uuid` (`gen_random_uuid()`).
+- **Primary Keys:** Use `uuid` (`gen_random_uuid()`) for domain entities (`branches`, `machines`, `members`, `sessions`) and `bigint GENERATED ALWAYS AS IDENTITY` for high-volume append-only tables (`wallet_transactions`, `order_items`, `audit_logs`) to avoid index fragmentation.
+- **Credentials Isolation:** Store sensitive hashes (`password_hash`, `token_hash`) in an unexposed `private` schema (`private.member_credentials`, `private.machine_credentials`) rather than `public` tables.
+
+> For the full migration-ready blueprint, see [`DATABASE_SCHEMA_PLAN.md`](../functional-spec/01-supabase-infra/DATABASE_SCHEMA_PLAN.md).
 
 ---
 
