@@ -1,0 +1,78 @@
+# OS & IDE
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/settings.json
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Supabase Self-Host Runtime Volumes & Local State
+infra/supabase/docker/volumes/
+infra/supabase-override/volumes/
+infra/supabase-override/.env
+supabase/.temp/
+supabase/.branches/
+
+# Rust (server/)
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Next.js / Node (web/)
+**/node_modules/
+web/.next/
+web/out/
+web/dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# C++ Build Artifacts (client/)
+build/
+install/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+vcpkg_installed/
+.vs/
+*.vcxproj*
+*.sln
+*.suo
+*.user
+*.obj
+*.o
+*.pch
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+*.pdb
+*.ilk
+*.exp
+*.exe
+
+# Logs & Backups
+*.log
+*.dump
+*.sql.gz
+backups/
+
+# Local Agent / Scratch Artifacts
+.claude/
+.claude-tmp/
+.hermes/
+.playwright-mcp/
+agent-tools/
+scratch/
+local_notes/

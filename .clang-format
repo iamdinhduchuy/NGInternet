@@ -1,0 +1,16 @@
+Language: Cpp
+BasedOnStyle: Google
+IndentWidth: 2
+ColumnLimit: 0
+BreakBeforeBraces: Attach
+PointerAlignment: Left
+NamespaceIndentation: All
+AllowShortFunctionsOnASingleLine: Empty
+Standard: Latest
+DerivePointerAlignment: false
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: false
+ReflowComments: false
+SortIncludes: Never
+IncludeBlocks: Preserve
