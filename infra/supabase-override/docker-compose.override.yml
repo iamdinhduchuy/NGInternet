@@ -1,0 +1,16 @@
+# NGInternet override for official Supabase Self-Hosted docker-compose.yml.
+# Never modify files inside infra/supabase/; put all host/network tweaks here.
+
+services:
+  supavisor:
+    # Restrict PostgreSQL and transaction pooler ports to localhost only so
+    # workstations on the cafe LAN cannot probe the database directly.
+    ports: !override
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION:-6543}:6543"
+
+  kong:
+    # Expose Kong API Gateway on the LAN for the Next.js Cashier App.
+    ports: !override
+      - "${KONG_HTTP_PORT:-8000}:8000/tcp"
+      - "127.0.0.1:${KONG_HTTPS_PORT:-8443}:8443/tcp"
